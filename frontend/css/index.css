@@ -1,0 +1,8 @@
+.hero-band { position: relative; }
+.hero-note__portrait { display: block; width: 150px; aspect-ratio: 4 / 5; border-radius: 2px; object-fit: cover; }
+.hero-note [hidden] { display: none; }
+.hero-band::after { position: absolute; z-index: -1; top: 18%; right: 8%; color: #e2e8de; content: '01'; font: 400 15rem/1 Georgia, 'Times New Roman', serif; }
+
+@media (max-width: 760px) {
+  .hero-band::after { top: 8%; right: 4%; font-size: 8rem; }
+}

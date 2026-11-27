@@ -1,0 +1,1 @@
+"""Skill endpoint tests will be added with the skill implementation."""

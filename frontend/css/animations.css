@@ -1,0 +1,6 @@
+@media (prefers-reduced-motion: no-preference) {
+  main { animation: enter 500ms ease-out both; }
+  .project-card, .certificate-item, .achievement-item { transition: transform 180ms ease, border-color 180ms ease; }
+  .project-card:hover, .certificate-item:hover { transform: translateY(-3px); border-color: #9da99c; }
+  @keyframes enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+}

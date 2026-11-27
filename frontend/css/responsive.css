@@ -1,0 +1,5 @@
+@media (max-width: 380px) {
+  .hero-actions { align-items: flex-start; flex-direction: column; gap: 1rem; }
+  .filter-list { gap: 0.35rem; }
+  .filter-chip { padding-right: 0.55rem; padding-left: 0.55rem; }
+}

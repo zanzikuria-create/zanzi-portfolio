@@ -1,0 +1,1 @@
+"""Certificate endpoint tests will be added with the certificate implementation."""
