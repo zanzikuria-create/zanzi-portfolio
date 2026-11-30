@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 class ProjectCreate(BaseModel):
@@ -17,6 +17,11 @@ class ProjectCreate(BaseModel):
     is_featured: bool = False
     is_published: bool = False
     sort_order: int = 0
+
+    @field_validator("problem", "process", mode="before")
+    @classmethod
+    def normalize_optional_text(cls, value):
+        return "" if value is None else value
 
 
 class ProjectUpdate(BaseModel):
