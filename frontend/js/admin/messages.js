@@ -6,10 +6,17 @@ import { notify } from '../components/notifications.js'
 const root = setupAdminPage('Messages')
 let messages = []
 
+function replyMailto(message) {
+	const recipient = encodeURIComponent(message.email).replace(/%40/gi, '@')
+	const subject = message.subject.toLowerCase().startsWith('re:') ? message.subject : `Re: ${message.subject}`
+	const body = `Hi ${message.name},\n\n`
+	return `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+}
+
 function renderMessages() {
 	const body = document.querySelector('#message-rows')
 	if (!body) return
-	body.innerHTML = messages.length ? messages.map((message) => `<tr><td>${escapeHtml(message.name)}<br /><span class="muted-copy">${escapeHtml(message.email)}</span></td><td><strong>${escapeHtml(message.subject)}</strong><p class="admin-message${message.is_read ? '' : ' is-unread'}">${escapeHtml(message.message)}</p></td><td>${escapeHtml(displayDate(message.created_at))}<br /><span class="admin-badge">${message.is_replied ? 'Replied' : message.is_read ? 'Read' : 'Unread'}</span></td><td><div class="admin-actions"><button type="button" data-action="read" data-id="${escapeHtml(message.id)}">${message.is_read ? 'Mark unread' : 'Mark read'}</button><button type="button" data-action="replied" data-id="${escapeHtml(message.id)}">${message.is_replied ? 'Undo replied' : 'Mark replied'}</button><button class="danger-button" type="button" data-action="delete" data-id="${escapeHtml(message.id)}">Delete</button></div></td></tr>`).join('') : '<tr><td colspan="4" class="admin-empty">No messages received yet.</td></tr>'
+	body.innerHTML = messages.length ? messages.map((message) => `<tr><td>${escapeHtml(message.name)}<br /><span class="muted-copy">${escapeHtml(message.email)}</span></td><td><strong>${escapeHtml(message.subject)}</strong><p class="admin-message${message.is_read ? '' : ' is-unread'}">${escapeHtml(message.message)}</p></td><td>${escapeHtml(displayDate(message.created_at))}<br /><span class="admin-badge">${message.is_replied ? 'Replied' : message.is_read ? 'Read' : 'Unread'}</span></td><td><div class="admin-actions"><a href="${escapeHtml(replyMailto(message))}">Reply by email</a><button type="button" data-action="read" data-id="${escapeHtml(message.id)}">${message.is_read ? 'Mark unread' : 'Mark read'}</button><button type="button" data-action="replied" data-id="${escapeHtml(message.id)}">${message.is_replied ? 'Undo replied' : 'Mark replied'}</button><button class="danger-button" type="button" data-action="delete" data-id="${escapeHtml(message.id)}">Delete</button></div></td></tr>`).join('') : '<tr><td colspan="4" class="admin-empty">No messages received yet.</td></tr>'
 }
 
 async function loadMessages(filter = 'all') {
