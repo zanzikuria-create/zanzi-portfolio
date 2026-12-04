@@ -43,7 +43,7 @@ async function loadHome() {
 
 	const achievementRoot = document.querySelector('#featured-achievements')
 	if (achievementRoot && achievements.status === 'fulfilled') {
-		const featured = achievements.value.filter((item) => item.is_featured).slice(0, 3)
+		const featured = achievements.value.filter((item) => item.is_featured)
 		achievementRoot.innerHTML = featured.length ? featured.map(achievementCard).join('') : '<p class="empty-state">Featured achievements will appear here as they are added.</p>'
 	}
 }
